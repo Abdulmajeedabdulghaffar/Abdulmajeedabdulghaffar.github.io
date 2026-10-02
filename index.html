@@ -1,422 +1,439 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-quality="full">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>imperror (A.majeed) | Cybersecurity Researcher &amp; Bug Bounty Hunter</title>
-  <meta name="description" content="imperror (A.majeed), a cybersecurity researcher and bug bounty hunter focused on web application security, manual vulnerability research, and responsible disclosure.">
-  <meta name="theme-color" content="#080607">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>imperror — A.majeed | Bug Bounty Hunter &amp; Cybersecurity Researcher</title>
+  <meta name="description" content="imperror — A.majeed is a bug bounty hunter and cybersecurity researcher specializing in web application security: broken access control, IDOR / BOLA, business logic and API security. #1 in Iraq on HackerOne Response, Q3 2026.">
+  <meta name="author" content="A.majeed (imperror)">
+  <meta name="keywords" content="imperror, A.majeed, bug bounty hunter, cybersecurity researcher, web application security, broken access control, IDOR, BOLA, business logic, API security, HackerOne">
+  <meta name="theme-color" content="#040507">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://imperror.me/">
+
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="imperror — A.majeed">
+  <meta property="og:title" content="imperror — A.majeed | Bug Bounty Hunter &amp; Cybersecurity Researcher">
+  <meta property="og:description" content="Web application security, studied by hand. #1 Iraq · #3 Web Application · #4 Broken Access Control · #12 Worldwide — HackerOne Response, Q3 2026.">
   <meta property="og:url" content="https://imperror.me/">
-  <meta property="og:title" content="imperror | Cybersecurity Researcher">
-  <meta property="og:description" content="Web application security. Manual research. Responsible disclosure.">
-  <meta property="og:image" content="https://imperror.me/profile.jpg">
+  <meta property="og:image" content="https://imperror.me/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="imperror — A.majeed. A phosphorescent dragon eye in the dark.">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="imperror | Cybersecurity Researcher">
-  <meta name="twitter:description" content="Web application security. Manual research. Responsible disclosure.">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080607;
-      --surface: #110c0e;
-      --ink: #faf3f1;
-      --muted: #bcaeb1;
-      --red: #e52442;
-      --bright: #ff6379;
-      --blood: #8c1029;
-      --line: #322329;
-      --ease: cubic-bezier(.16,1,.3,1);
+  <meta name="twitter:title" content="imperror — A.majeed | Bug Bounty Hunter &amp; Cybersecurity Researcher">
+  <meta name="twitter:description" content="Web application security, studied by hand. #1 Iraq · #3 Web Application · #4 Broken Access Control · #12 Worldwide — HackerOne Response, Q3 2026.">
+  <meta name="twitter:image" content="https://imperror.me/og.png">
+  <meta name="twitter:image:alt" content="imperror — A.majeed. A phosphorescent dragon eye in the dark.">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "A.majeed",
+      "alternateName": "imperror",
+      "jobTitle": "Bug Bounty Hunter & Cybersecurity Researcher",
+      "description": "Cybersecurity researcher specializing in web application security.",
+      "url": "https://imperror.me/",
+      "email": "mailto:imperror@wearehackerone.com",
+      "knowsAbout": ["Web Application Security", "Broken Access Control", "IDOR", "BOLA", "Business Logic Vulnerabilities", "API Security", "SSRF", "Responsible Disclosure"],
+      "sameAs": ["https://hackerone.com/imperror?type=user", "https://instagram.com/jqd.u"]
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.65; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button { font: inherit; cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--bright); outline-offset: 6px; }
-    ::selection { background: #9c1430; color: white; }
-    html { scrollbar-width: thin; scrollbar-color: #8c2940 var(--bg); }
-    ::-webkit-scrollbar { width: 7px; }
-    ::-webkit-scrollbar-thumb { background: #8c2940; border-radius: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    .wrap { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
-    .skip { position: fixed; top: -100px; left: 20px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 20px; }
-    .skip:focus { top: 10px; }
-    .ambient { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: -1; }
-    .ambient::before { content: ""; position: absolute; width: 800px; height: 800px; left: 65%; top: -220px; background: radial-gradient(ellipse, #78051c38, transparent 65%); animation: atmosphere 14s ease-in-out infinite alternate; }
-    .ambient::after { content: ""; position: absolute; inset: 0; opacity: .13; background: repeating-linear-gradient(90deg, transparent 0 159px, #ad56611c 160px 161px); }
-    .header { position: fixed; z-index: 30; inset: 0 0 auto; background: #080607e8; border-bottom: 1px solid #ffffff0d; backdrop-filter: blur(20px); }
-    .nav-row { min-height: 82px; display: flex; align-items: center; gap: 32px; }
-    .wordmark { font-size: 1.3rem; font-weight: 800; letter-spacing: -.055em; margin-right: auto; display: inline-flex; align-items: center; gap: 12px; }
-    .brand-mark { width: 7px; height: 25px; background: var(--red); transform: skew(-18deg); box-shadow: 8px 0 #891126; margin-right: 8px; }
-    nav { display: flex; gap: 30px; }
-    nav a { font-size: .875rem; color: var(--muted); position: relative; padding: 13px 0; }
-    nav a::after { content: ""; height: 2px; background: var(--red); position: absolute; inset: auto 0 5px; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
-    nav a:hover, nav a[aria-current] { color: var(--ink); }
-    nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
-    .motion, .menu { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 9px 12px; font-size: .75rem; border-radius: 5px; min-height: 42px; }
-    .motion:hover, .menu:hover { border-color: var(--bright); color: var(--ink); }
-    .motion[hidden] { display: none; }
-    .menu { display: none; }
-    main { overflow: clip; }
-    .hero { position: relative; min-height: min(940px, 100svh); padding: 164px 0 58px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; align-items: center; }
-    .eyebrow, .label { color: var(--bright); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
-    .eyebrow { display: flex; align-items: center; gap: 12px; }
-    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--red); }
-    h1 { font-size: clamp(3.1rem, 5.7vw, 5.55rem); line-height: 1.04; letter-spacing: -.058em; font-weight: 850; margin: 28px 0 30px; }
-    .line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
-    .line > span { display: block; animation: title-enter 1.35s var(--ease) both; animation-delay: calc(var(--i) * .13s + .1s); }
-    .line.accent { color: var(--bright); }
-    .intro-identity { margin: 0; font-size: 1.15rem; font-weight: 600; }
-    .intro-identity span { color: var(--muted); font-weight: 400; margin-left: 10px; font-size: .9375rem; }
-    .intro-role { margin: 4px 0 0; color: var(--muted); font-size: .9375rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-    .button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 28px; padding: 14px 21px; background: #b01532; color: white; border: 1px solid #d73350; border-radius: 4px; font-size: .875rem; font-weight: 650; overflow: hidden; transition: transform .35s var(--ease), background .3s, box-shadow .3s; }
-    .button::before { content: ""; position: absolute; inset: -70% auto -70% -70%; width: 35%; background: linear-gradient(90deg, transparent, #ffffff30, transparent); transform: rotate(25deg); transition: left .65s; }
-    .button:hover { transform: translateY(-4px); background: #cc1c3c; box-shadow: 0 12px 35px #bd15322b; }
-    .button:hover::before { left: 140%; }
-    .button.secondary { border-color: var(--line); background: transparent; }
-    .hero-details { animation: rise-in 1.1s 650ms var(--ease) both; }
-    .portrait-stage { position: relative; min-width: 0; margin: 0; padding: 22px 0; animation: frame-enter 1.6s 350ms var(--ease) both; }
-    .portrait-stage::before { content: ""; position: absolute; inset: 7% -12%; background: radial-gradient(ellipse, #b610323b, transparent 70%); animation: aura 7s ease-in-out infinite alternate; pointer-events: none; }
-    .portrait-shell { position: relative; padding: 1px; border-radius: 120px 8px 8px 8px; background: linear-gradient(145deg, #e54160, #5b1526 27%, #292025 62%, #cb2545); box-shadow: 18px 25px 70px #000a, -8px 0 45px #b6112515; transform: perspective(1000px) rotateY(var(--tilt, -5deg)); transition: transform .7s var(--ease); }
-    .portrait-shell::before { content: ""; position: absolute; inset: 18px -14px -14px 18px; border: 1px solid #7b1a2e60; border-radius: inherit; z-index: -1; animation: frame-breathe 6s ease-in-out infinite alternate; }
-    .portrait-viewport { position: relative; aspect-ratio: 4 / 5; isolation: isolate; overflow: hidden; border-radius: inherit; background: #10090d; }
-    .portrait-placeholder { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 80% 20%, #83092388, transparent 55%), linear-gradient(145deg, #160d12, #0a0709 70%); }
-    .portrait-placeholder::before { content: ""; position: absolute; width: 64%; aspect-ratio: 1; border: 1px solid #c7324a60; transform: rotate(-28deg); box-shadow: 0 0 0 25px #c7324a09, 0 0 0 60px #c7324a05; animation: geometry 12s ease-in-out infinite alternate; }
-    .portrait-placeholder::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 40%, #ff34581a 50%, transparent 60%); animation: light-pass 8s ease-in-out infinite alternate; }
-    .monogram { font-size: clamp(5rem, 10vw, 9rem); line-height: 1; letter-spacing: -.09em; font-weight: 800; color: #e6bcc2; text-shadow: 0 4px 40px #9c0d2b50; z-index: 1; }
-    .portrait-image { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: var(--portrait-fit, cover); object-position: var(--portrait-position, 50% 35%); z-index: 2; }
-    .portrait-image[hidden] { display: none; }
-    .portrait-viewport.has-photo .portrait-placeholder { display: none; }
-    .portrait-caption { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 10px; padding: 23px 4px 0; }
-    .portrait-caption strong { display: block; font-size: 1.2rem; letter-spacing: -.04em; }
-    .portrait-caption span { color: var(--muted); font-size: .8125rem; }
-    .portrait-caption .label { font-size: .75rem; color: var(--bright); }
-    .hero-bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 21px; margin-top: 12px; color: var(--muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
-    .scroll-link { display: flex; align-items: center; gap: 15px; }
-    .scroll-link span { display: inline-block; color: var(--bright); animation: nudge 2.5s ease-in-out infinite; }
-    section:not(.hero) { padding: 110px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); letter-spacing: -.05em; line-height: 1.12; margin: 18px 0 25px; }
-    p { margin: 0 0 20px; }
-    .section-head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: end; margin-bottom: 42px; }
-    .section-head h2 { margin-bottom: 0; }
-    .section-head p { color: var(--muted); margin: 0; max-width: 390px; font-size: 1rem; }
-    .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: start; }
-    .about-copy { font-size: 1.0625rem; color: var(--muted); }
-    .about-copy strong { font-weight: 600; color: var(--ink); }
-    .about-signature { margin-top: 32px; padding-left: 20px; border-left: 2px solid var(--red); color: var(--ink); }
-    .expertise { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .expertise-item { position: relative; min-height: 130px; padding: 21px; background: linear-gradient(145deg, #211015, #110b0e); border: 1px solid var(--line); border-radius: 5px; transition: border-color .3s, transform .4s var(--ease); }
-    .expertise-item:hover { transform: translateY(-6px); border-color: #a9223e; }
-    .expertise-item span { display: block; color: var(--bright); font-size: .75rem; margin-bottom: 15px; }
-    .expertise-item h3 { font-size: 1rem; font-weight: 600; margin: 0; line-height: 1.4; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 30px 0 0; padding: 0; }
-    .skill-tags li { color: var(--muted); border: 1px solid var(--line); padding: 7px 11px; border-radius: 3px; font-size: .875rem; }
-    .rankings { position: relative; }
-    .ranking-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border: 1px solid #602333; border-radius: 6px; overflow: hidden; background: linear-gradient(130deg, #190d12, #0d090b 70%); }
-    .rank-card { padding: 28px 23px 33px; border-right: 1px solid var(--line); position: relative; isolation: isolate; transition: background .4s; }
-    .rank-card:last-child { border-right: 0; }
-    .rank-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, #b5143422, transparent 65%); opacity: 0; transition: opacity .5s; }
-    .rank-card:hover::before { opacity: 1; }
-    .rank-card h3 { font-size: .875rem; color: var(--muted); font-weight: 500; min-height: 50px; margin: 0 0 35px; }
-    .rank-value { font-size: clamp(2.8rem, 4.7vw, 4.5rem); letter-spacing: -.065em; font-weight: 750; line-height: 1.08; display: block; white-space: nowrap; }
-    .rank-scope { display: block; color: var(--muted); font-size: .875rem; margin-top: 20px; min-height: 46px; }
-    .rank-card.featured { background: linear-gradient(155deg, #a01331, #500c1c); }
-    .rank-card.featured h3, .rank-card.featured .rank-scope { color: #f9d5dd; }
-    .rank-card.featured .rank-value { font-size: clamp(3.3rem, 5vw, 5rem); }
-    .ranking-note { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; color: var(--muted); font-size: .8125rem; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
-    .contact-heading { font-size: clamp(3.5rem, 6.7vw, 6.3rem); }
-    .contact-heading em { font-style: normal; color: var(--bright); }
-    .contact-copy { color: var(--muted); max-width: 410px; }
-    .contact-links { border-top: 1px solid var(--line); }
-    .contact-link { display: flex; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease), background .4s; }
-    .contact-link:hover { padding-inline: 16px; background: #a0193010; }
-    .contact-link strong { display: block; font-size: 1.0625rem; font-weight: 600; }
-    .contact-link small { font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
-    .contact-link .arrow { margin-left: auto; color: var(--bright); font-size: 1.5rem; transition: transform .4s var(--ease); }
-    .contact-link:hover .arrow { transform: translate(4px, -4px); }
-    footer { border-top: 1px solid var(--line); padding: 28px 0; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .8125rem; }
-    .reveal { opacity: 1; }
-    .reveal.pending { opacity: 0; transform: translateY(45px); }
-    .reveal.visible { animation: rise-in .95s var(--ease) both; animation-delay: var(--delay, 0ms); }
-    .rank-card.visible .rank-value { animation: rank-enter 1.1s var(--ease) both; animation-delay: var(--delay, 0ms); }
-    @keyframes title-enter { from { opacity: 0; transform: translateY(120%) rotate(3deg); } to { opacity: 1; transform: none; } }
-    @keyframes rise-in { from { opacity: 0; transform: translateY(45px); } to { opacity: 1; transform: none; } }
-    @keyframes frame-enter { from { opacity: 0; transform: translateX(65px) rotate(5deg) scale(.94); } to { opacity: 1; transform: none; } }
-    @keyframes rank-enter { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-    @keyframes atmosphere { to { transform: translate(-140px, 180px) scale(1.2); } }
-    @keyframes aura { to { transform: scale(1.15) translateY(-12px); opacity: .5; } }
-    @keyframes frame-breathe { to { transform: translate(6px, -5px); } }
-    @keyframes geometry { to { transform: rotate(20deg) scale(.87); } }
-    @keyframes light-pass { from { transform: translateX(-30%); } to { transform: translateX(30%); } }
-    @keyframes nudge { 50% { transform: translateY(5px); } }
-    html.motion-paused { scroll-behavior: auto; }
-    html.motion-paused *, html.motion-paused *::before, html.motion-paused *::after { animation: none !important; transition: none !important; }
-    html.motion-paused .reveal.pending { opacity: 1; transform: none; }
-    html.motion-paused .portrait-shell { transform: none; }
-    @media (min-width: 1600px) { .hero { min-height: 900px; } }
-    @media (max-width: 1100px) {
-      .wrap { width: calc(100% - 64px); }
-      .hero { gap: 35px; grid-template-columns: 1.4fr 1fr; min-height: auto; }
-      h1 { font-size: clamp(3rem, 5.9vw, 4.6rem); }
-      .about-grid, .contact-grid { gap: 40px; }
-      .ranking-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .rank-card { border-bottom: 1px solid var(--line); }
-      .rank-card:nth-child(2) { border-right: 0; }
-      .rank-card:nth-child(n+3) { border-bottom: 0; }
-      .rank-value { font-size: 4rem; }
-    }
-    @media (max-width: 760px) {
-      .wrap { width: calc(100% - 40px); }
-      .nav-row { min-height: 72px; gap: 12px; }
-      .menu { display: inline-block; }
-      nav { position: absolute; inset: 72px 0 auto; padding: 18px 24px; background: #10090dfc; border-bottom: 1px solid var(--line); flex-direction: column; gap: 4px; visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .25s, transform .25s, visibility .25s; }
-      nav.open { visibility: visible; opacity: 1; transform: none; }
-      nav a { padding: 12px 0; }
-      .hero { padding-top: 123px; grid-template-columns: 1fr; gap: 45px; }
-      h1 { font-size: clamp(2.8rem, 8.6vw, 4.8rem); }
-      .portrait-stage { width: min(82%, 380px); margin-inline: auto; padding: 0; }
-      .portrait-shell { transform: none; }
-      .hero-bottom { margin-top: 5px; font-size: .75rem; letter-spacing: .04em; }
-      .hero-bottom > span { max-width: 150px; text-align: right; }
-      section:not(.hero) { padding: 76px 0; }
-      .section-head, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
-      .section-head p { max-width: 100%; }
-      .ranking-note { flex-direction: column; gap: 6px; }
-      .rank-card { padding: 23px 18px; }
-      .rank-card h3 { margin-bottom: 22px; }
-      .rank-value { font-size: clamp(2.5rem, 8vw, 3.6rem); }
-      .rank-card.featured .rank-value { font-size: clamp(3rem, 9vw, 4rem); }
-      .footer-inner { flex-direction: column; gap: 6px; }
-    }
-    @media (max-width: 380px) {
-      .wrap { width: calc(100% - 32px); }
-      .wordmark { font-size: 1.1rem; gap: 8px; }
-      .motion, .menu { padding: 8px; }
-      h1 { font-size: 2.75rem; }
-      .rank-card { padding: 22px 13px; }
-      .rank-card h3 { font-size: .8125rem; min-height: 68px; }
-      .expertise-item { padding: 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal.pending { opacity: 1; transform: none; }
-      .portrait-shell { transform: none; }
-    }
-  </style>
-  <noscript><style>
-    *, *::before, *::after { animation: none !important; }
-    @media (max-width: 760px) {
-      .header { position: relative; }
-      .nav-row { flex-wrap: wrap; padding-block: 14px; }
-      nav { position: static; visibility: visible; opacity: 1; transform: none; flex-direction: row; flex-wrap: wrap; padding: 0; width: 100%; border: 0; gap: 20px; }
-      .menu { display: none; }
-      .hero { padding-top: 55px; }
-    }
-  </style></noscript>
+  }
+  </script>
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'is-intro');
+      // failsafe: content must never stay hidden if something upstream fails
+      setTimeout(function () { d.classList.remove('is-intro'); }, 7000);
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/index-6P01Brhc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-qgiyrNzB.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="ambient" aria-hidden="true"></div>
-  <header class="header">
-    <div class="wrap nav-row">
-      <a class="wordmark" href="#home" aria-label="imperror home"><span class="brand-mark" aria-hidden="true"></span>imperror</a>
-      <nav id="navigation" aria-label="Primary navigation">
-        <a href="#home" aria-current="location">Home</a>
-        <a href="#about">About</a>
-        <a href="#rankings">Rankings</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="motion" type="button" aria-label="Pause animations" aria-pressed="false" hidden>Pause motion</button>
-      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+
+  <!-- Living environment: one persistent WebGL scene directed by scroll -->
+  <canvas id="gl" class="gl" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <svg class="sweep" id="sweep" aria-hidden="true" focusable="false" preserveAspectRatio="none" viewBox="0 0 1000 1000">
+    <path class="sweep__trail" pathLength="1" d="M-50 900 C 250 900, 300 120, 560 360 S 900 700, 1060 80"/>
+    <path class="sweep__comet" pathLength="1" d="M-50 900 C 250 900, 300 120, 560 360 S 900 700, 1060 80"/>
+    <path class="sweep__head" pathLength="1" d="M-50 900 C 250 900, 300 120, 560 360 S 900 700, 1060 80"/>
+  </svg>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#home" data-cursor="link" aria-label="imperror — home">
+      <span class="nav__mark" data-eye-mini aria-hidden="true"></span>
+      <span class="nav__word">imperror</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ol>
+        <li><a href="#home" data-nav="home" data-cursor="link"><i>00</i><span>Home</span></a></li>
+        <li><a href="#identity" data-nav="identity" data-cursor="link"><i>01</i><span>Identity</span></a></li>
+        <li><a href="#research" data-nav="research" data-cursor="link"><i>02</i><span>Research</span></a></li>
+        <li><a href="#rankings" data-nav="rankings" data-cursor="link"><i>03</i><span>Q3 Rankings</span></a></li>
+        <li><a href="#contact" data-nav="contact" data-cursor="link"><i>04</i><span>Contact</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="nav__controls">
+      <button class="ctl" type="button" id="ctl-sound" aria-pressed="false" data-cursor="link">
+        <span class="ctl__bars" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+        <span class="ctl__text">Sound <em>Off</em></span>
+      </button>
+      <button class="ctl" type="button" id="ctl-motion" aria-pressed="true" data-cursor="link">
+        <span class="ctl__ico" aria-hidden="true"></span>
+        <span class="ctl__text">Motion <em>On</em></span>
+      </button>
+      <button class="nav__burger" type="button" id="nav-burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <ol>
+        <li><a href="#home"><i>00</i>Home</a></li>
+        <li><a href="#identity"><i>01</i>Identity</a></li>
+        <li><a href="#research"><i>02</i>Research</a></li>
+        <li><a href="#rankings"><i>03</i>Q3 Rankings</a></li>
+        <li><a href="#contact"><i>04</i>Contact</a></li>
+      </ol>
+    </nav>
+    <div class="menu__foot">
+      <button class="ctl" type="button" data-proxy="ctl-sound" aria-pressed="false"><span class="ctl__text">Sound <em>Off</em></span></button>
+      <button class="ctl" type="button" data-proxy="ctl-motion" aria-pressed="true"><span class="ctl__text">Motion <em>On</em></span></button>
+    </div>
+  </div>
+
+  <ol class="rail" id="rail" aria-hidden="true">
+    <li data-rail="home"></li><li data-rail="identity"></li><li data-rail="research"></li><li data-rail="rankings"></li><li data-rail="contact"></li>
+  </ol>
+
   <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
-      <div>
-        <div class="eyebrow">Independent security research</div>
-        <h1 id="hero-title"><span class="line" style="--i:0"><span>We see you</span></span> <span class="line" style="--i:1"><span>even when the</span></span> <span class="line" style="--i:2"><span>whole world tries</span></span> <span class="line accent" style="--i:3"><span>to ignore you.</span></span></h1>
-        <div class="hero-details">
-          <p class="intro-identity">imperror <span>A.majeed</span></p>
-          <p class="intro-role">Bug Bounty Hunter · Cybersecurity Researcher</p>
-          <div class="hero-actions">
-            <a class="button" href="https://hackerone.com/imperror?type=user" target="_blank" rel="noopener noreferrer">View HackerOne <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="#about">Explore my work <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-      </div>
-      <figure class="portrait-stage" aria-label="imperror, A.majeed">
-        <div class="portrait-shell">
-          <div class="portrait-viewport">
-            <div class="portrait-placeholder" aria-hidden="true"><span class="monogram">IM</span></div>
-            <img class="portrait-image" alt="Portrait of imperror, A.majeed" width="800" height="1000" hidden>
-          </div>
-        </div>
-        <figcaption class="portrait-caption"><div><strong>imperror</strong><span>A.majeed</span></div><span class="label">Web security<br>Responsible disclosure</span></figcaption>
-      </figure>
-      <div class="hero-bottom"><a href="#about" class="scroll-link">Look closer <span aria-hidden="true">↓</span></a><span>Research with purpose.</span></div>
-    </section>
 
-    <section class="wrap" id="about" aria-labelledby="about-title">
-      <div class="section-head reveal"><div><span class="label">01 / About</span><h2 id="about-title">Beyond the surface.<br>Into the details.</h2></div><p>Understanding how an application works is the beginning. Understanding where its assumptions fail is the research.</p></div>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p>I’m <strong>imperror — A.majeed</strong>, a Bug Bounty Hunter and Cybersecurity Researcher specializing in <strong>Web Application Security</strong>.</p>
-          <p>My work combines manual testing, application behavior analysis, and vulnerability research. I focus on authorization, business logic, and the trust boundaries that shape modern web applications.</p>
-          <p>I have discovered vulnerabilities across major and local organizations, spanning different security categories and including high-severity findings. Additional reports are undergoing review and validation.</p>
-          <p class="about-signature">Understand the behavior. Validate the impact. Disclose responsibly.</p>
-        </div>
-        <div>
-          <div class="expertise">
-            <article class="expertise-item reveal"><span>ACCESS</span><h3>Broken Access Control</h3></article>
-            <article class="expertise-item reveal" style="--delay:80ms"><span>AUTHORIZATION</span><h3>IDOR</h3></article>
-            <article class="expertise-item reveal" style="--delay:160ms"><span>WORKFLOWS</span><h3>Business Logic Vulnerabilities</h3></article>
-            <article class="expertise-item reveal" style="--delay:240ms"><span>APPLICATIONS</span><h3>Web Application Security</h3></article>
+    <!-- ───────────── 00 · HOME ───────────── -->
+    <section class="hero" id="home" aria-labelledby="hero-title" data-section="home">
+      <div class="hero__pin" data-hero-pin>
+        <div class="hero__stage">
+          <p class="hero__kicker mono" data-in><span class="pip" aria-hidden="true"></span>Security research&nbsp;·&nbsp;Responsible disclosure</p>
+
+          <h1 class="wordmark" id="hero-title">
+            <span class="sr-only">imperror</span>
+            <span class="wordmark__vis" aria-hidden="true" data-wordmark>
+              <span class="wm__layer wm__layer--echo"><span class="ch">i</span><span class="ch">m</span><span class="ch">p</span><span class="ch">e</span><span class="ch">r</span><span class="ch">r</span><span class="ch ch--gap"></span><span class="ch">r</span></span>
+              <span class="wm__layer wm__layer--main"><span class="ch">i</span><span class="ch">m</span><span class="ch">p</span><span class="ch">e</span><span class="ch">r</span><span class="ch">r</span><span class="ch ch--eye" data-hero-eye>o</span><span class="ch">r</span></span>
+            </span>
+          </h1>
+
+          <div class="hero__id">
+            <p class="hero__name" data-in>A.majeed</p>
+            <p class="hero__roles" data-in>Bug Bounty Hunter <i>·</i> Cybersecurity Researcher</p>
           </div>
-          <ul class="skill-tags reveal" aria-label="Additional expertise">
-            <li>API Security</li><li>Authorization Testing</li><li>SSRF</li><li>Authentication Security</li><li>Session Management</li><li>JavaScript Analysis</li><li>Manual Security Testing</li><li>Web Application Pentesting</li><li>Vulnerability Assessment</li><li>Bug Bounty Methodology</li><li>Responsible Disclosure</li>
+
+          <div class="hero__lower">
+            <p class="hero__statement" data-in>Every boundary is a promise.<br>I find the ones that break.</p>
+            <div class="hero__cta" data-in>
+              <a class="btn btn--primary" href="https://hackerone.com/imperror?type=user" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="link">
+                <span class="btn__fill" aria-hidden="true"></span>
+                <span class="btn__label">HackerOne profile</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--ghost" href="#rankings" data-magnetic data-cursor="scan">
+                <span class="btn__fill" aria-hidden="true"></span>
+                <span class="btn__label">Q3 2026 rankings</span>
+                <span class="btn__arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__ledger" aria-label="Verified Q3 2026 HackerOne Response rankings" data-in>
+          <p class="hero__ledger-title mono">HackerOne Response — Q3 2026</p>
+          <ul>
+            <li><b>#1</b><span>Iraq</span></li>
+            <li><b>#3</b><span>Web Application <small>Worldwide</small></span></li>
+            <li><b>#4</b><span>Broken Access Control <small>Worldwide</small></span></li>
+            <li><b>#12</b><span>Response reputation <small>Worldwide</small></span></li>
           </ul>
+        </aside>
+
+        <a class="hero__scroll mono" href="#identity" data-in data-cursor="link" aria-label="Scroll to identity">
+          <span>Scroll</span><svg viewBox="0 0 12 64" aria-hidden="true"><path pathLength="1" d="M6 0 C 6 20, 1 30, 6 64"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ───────────── 01 · IDENTITY ───────────── -->
+    <section class="identity" id="identity" aria-labelledby="identity-title" data-section="identity">
+      <svg class="tail tail--in" aria-hidden="true" focusable="false" preserveAspectRatio="none" viewBox="0 0 1000 300" data-tail>
+        <path class="tail__trail" pathLength="1" d="M960 0 C 960 150, 760 120, 560 170 S 140 150, 60 300"/>
+        <path class="tail__comet" pathLength="1" d="M960 0 C 960 150, 760 120, 560 170 S 140 150, 60 300"/>
+        <path class="tail__head" pathLength="1" d="M960 0 C 960 150, 760 120, 560 170 S 140 150, 60 300"/>
+      </svg>
+
+      <div class="identity__wrap">
+        <p class="sec-label mono"><span>01</span><i></i>Identity</p>
+        <h2 id="identity-title" class="sr-only">Identity</h2>
+
+        <p class="statement" data-statement>
+          Scanners read code. I read intent. I study how an application
+          <span class="kw" data-fx="flow">behaves</span> — what it believes about
+          <span class="kw" data-fx="iris">who you are</span>, what it
+          <span class="kw" data-fx="bound">lets you touch</span>, and where its logic
+          <span class="kw" data-fx="crack">quietly forgets its own rules</span>.
+        </p>
+
+        <div class="identity__grid">
+          <div class="identity__who">
+            <p class="mono small">imperror — A.majeed</p>
+            <p class="lead">Bug Bounty Hunter and Cybersecurity Researcher specializing in <strong>Web Application Security</strong>.</p>
+          </div>
+          <div class="identity__how">
+            <p>My research combines manual testing, application behavior analysis, vulnerability research, authorization testing, business logic analysis and responsible disclosure.</p>
+            <p>My work includes vulnerabilities discovered across different organizations and application environments.</p>
+          </div>
+        </div>
+
+        <figure class="method" aria-labelledby="method-cap" data-method>
+          <figcaption class="mono small" id="method-cap">Method — how a finding is made</figcaption>
+          <svg class="method__path" aria-hidden="true" focusable="false" preserveAspectRatio="none" viewBox="0 0 1000 120" data-tail>
+            <path class="tail__trail" pathLength="1" d="M0 60 C 120 0, 200 120, 330 60 S 540 0, 670 60 S 880 120, 1000 50"/>
+            <path class="tail__comet" pathLength="1" d="M0 60 C 120 0, 200 120, 330 60 S 540 0, 670 60 S 880 120, 1000 50"/>
+            <path class="tail__head" pathLength="1" d="M0 60 C 120 0, 200 120, 330 60 S 540 0, 670 60 S 880 120, 1000 50"/>
+          </svg>
+          <ol class="method__steps">
+            <li><i>01</i><span>Manual testing</span></li>
+            <li><i>02</i><span>Application behavior analysis</span></li>
+            <li><i>03</i><span>Vulnerability research</span></li>
+            <li><i>04</i><span>Authorization testing</span></li>
+            <li><i>05</i><span>Business logic analysis</span></li>
+            <li><i>06</i><span>Responsible disclosure</span></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────────── 02 · RESEARCH ───────────── -->
+    <section class="research" id="research" aria-labelledby="research-title" data-section="research">
+      <svg class="tail tail--in" aria-hidden="true" focusable="false" preserveAspectRatio="none" viewBox="0 0 1000 300" data-tail>
+        <path class="tail__trail" pathLength="1" d="M80 0 C 80 140, 320 110, 520 160 S 880 120, 940 300"/>
+        <path class="tail__comet" pathLength="1" d="M80 0 C 80 140, 320 110, 520 160 S 880 120, 940 300"/>
+        <path class="tail__head" pathLength="1" d="M80 0 C 80 140, 320 110, 520 160 S 880 120, 940 300"/>
+      </svg>
+
+      <div class="research__wrap">
+        <header class="research__head">
+          <p class="sec-label mono"><span>02</span><i></i>Research</p>
+          <h2 id="research-title" class="research__title">Where applications stop keeping their promises.</h2>
+          <p class="research__sub">Web application security, studied by hand. Light the scales to read what I look for.</p>
+        </header>
+
+        <div class="scales" data-scales>
+          <div class="scales__field"><ul class="scales__grid">
+            <li class="scale scale--core" style="--c:3;--r:1" data-r="1" data-i="0">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false">
+                <span class="scale__idx mono">01</span><span class="scale__name">Broken Access Control</span><span class="scale__tag mono">Core</span>
+              </button>
+              <p class="scale__desc">Where the application forgets who is allowed to do what.</p>
+            </li>
+            <li class="scale scale--core" style="--c:2;--r:2" data-r="2" data-i="1">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false">
+                <span class="scale__idx mono">02</span><span class="scale__name">IDOR / BOLA</span><span class="scale__tag mono">Core</span>
+              </button>
+              <p class="scale__desc">Object identifiers that trust whoever asks.</p>
+            </li>
+            <li class="scale scale--core" style="--c:3;--r:2" data-r="2" data-i="2">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false">
+                <span class="scale__idx mono">03</span><span class="scale__name">Business Logic Vulnerabilities</span><span class="scale__tag mono">Core</span>
+              </button>
+              <p class="scale__desc">Perfectly valid requests, in an order the designers never imagined.</p>
+            </li>
+            <li class="scale scale--core" style="--c:3;--r:3" data-r="3" data-i="3">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false">
+                <span class="scale__idx mono">04</span><span class="scale__name">Web Application Security</span><span class="scale__tag mono">Core</span>
+              </button>
+              <p class="scale__desc">The surface where most of it lives — studied by hand, end to end.</p>
+            </li>
+
+            <li class="scale" style="--c:1;--r:1" data-r="1" data-i="4">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">05</span><span class="scale__name">API Security</span></button>
+              <p class="scale__desc">Endpoints that answer more than the interface ever asks.</p>
+            </li>
+            <li class="scale" style="--c:2;--r:1" data-r="1" data-i="5">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">06</span><span class="scale__name">Authorization Testing</span></button>
+              <p class="scale__desc">Every role, every object, every boundary — tried from both sides.</p>
+            </li>
+            <li class="scale" style="--c:4;--r:1" data-r="1" data-i="6">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">07</span><span class="scale__name">SSRF</span></button>
+              <p class="scale__desc">Making a server look where it was never meant to.</p>
+            </li>
+            <li class="scale" style="--c:5;--r:1" data-r="1" data-i="7">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">08</span><span class="scale__name">Authentication Security</span></button>
+              <p class="scale__desc">Proof of identity — and everything that quietly stands in for it.</p>
+            </li>
+            <li class="scale" style="--c:1;--r:2" data-r="2" data-i="8">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">09</span><span class="scale__name">Session Management</span></button>
+              <p class="scale__desc">Tokens, lifetimes, and the moments they outlive their owners.</p>
+            </li>
+            <li class="scale" style="--c:4;--r:2" data-r="2" data-i="9">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">10</span><span class="scale__name">JavaScript Analysis</span></button>
+              <p class="scale__desc">Client code is a map. It shows what the server hopes you won’t read.</p>
+            </li>
+            <li class="scale" style="--c:5;--r:2" data-r="2" data-i="10">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">11</span><span class="scale__name">Manual Security Testing</span></button>
+              <p class="scale__desc">Hands first. Tools second.</p>
+            </li>
+            <li class="scale" style="--c:1;--r:3" data-r="3" data-i="11">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">12</span><span class="scale__name">Web Application Pentesting</span></button>
+              <p class="scale__desc">Structured assessment — from first reconnaissance to a clear report.</p>
+            </li>
+            <li class="scale" style="--c:2;--r:3" data-r="3" data-i="12">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">13</span><span class="scale__name">Vulnerability Assessment</span></button>
+              <p class="scale__desc">Finding, validating and ranking what actually matters.</p>
+            </li>
+            <li class="scale" style="--c:4;--r:3" data-r="3" data-i="13">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">14</span><span class="scale__name">Bug Bounty Methodology</span></button>
+              <p class="scale__desc">Scope, signal, depth — repeated until something breaks.</p>
+            </li>
+            <li class="scale" style="--c:5;--r:3" data-r="3" data-i="14">
+              <button type="button" class="scale__btn" data-cursor="scan" aria-expanded="false"><span class="scale__idx mono">15</span><span class="scale__name">Responsible Disclosure</span></button>
+              <p class="scale__desc">Report it clearly. Fix it together. Credit follows.</p>
+            </li>
+          </ul></div>
+
+          <div class="scales__detail" aria-live="polite" aria-atomic="true" data-detail>
+            <p class="scales__kicker mono" data-d-kicker>Core · 01</p>
+            <p class="scales__dname" data-d-name>Broken Access Control</p>
+            <p class="scales__ddesc" data-d-desc>Where the application forgets who is allowed to do what.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="wrap rankings" id="rankings" aria-labelledby="ranking-title">
-      <div class="section-head reveal"><div><span class="label">02 / Rankings</span><h2 id="ranking-title">HackerOne rankings in motion.</h2></div><p>Public ranking positions for the Jul–Sep 2026 Response / VDP period.</p></div>
-      <div class="ranking-grid">
-        <article class="rank-card reveal"><h3>Highest Reputation / VDP</h3><p><span class="rank-value">TOP 12</span><span class="rank-scope">· Worldwide</span></p></article>
-        <article class="rank-card reveal" style="--delay:120ms"><h3>OWASP · Broken Access Control</h3><p><span class="rank-value">TOP 3</span><span class="rank-scope">· Worldwide</span></p></article>
-        <article class="rank-card featured reveal" style="--delay:240ms"><h3>Country</h3><p><span class="rank-value">#1</span><span class="rank-scope">· Iraq</span></p></article>
-        <article class="rank-card reveal" style="--delay:360ms"><h3>Asset Type</h3><p><span class="rank-value">TOP 3</span><span class="rank-scope">· Web Applications · Worldwide</span></p></article>
+    <!-- ───────────── 03 · Q3 RANKINGS ───────────── -->
+    <section class="rankings" id="rankings" aria-labelledby="rankings-title" data-section="rankings">
+      <div class="rankings__pin" data-rk-pin>
+        <header class="rk-head">
+          <p class="rk-head__eyebrow mono"><span class="pip" aria-hidden="true"></span>HackerOne Response — Q3 2026</p>
+          <h2 class="rk-head__title" id="rankings-title">Verified Q3 2026 Rankings</h2>
+          <p class="rk-head__count mono" aria-hidden="true"><b data-rk-now>01</b> / 04</p>
+        </header>
+
+        <ol class="rk-stages" data-rk-stages>
+          <li class="rk rk--country" data-stage="0">
+            <p class="rk__idx mono"><span>01</span> / Country</p>
+            <p class="rk__num" aria-hidden="true"><span class="rk__hash">#</span><span class="rk__digits"><span class="rk__ghost">1</span><span class="rk__val" data-final="1">1</span></span></p>
+            <h3 class="rk__name"><span class="sr-only">Number 1 — </span>Iraq</h3>
+            <p class="rk__desc">Country ranking based on reputation.</p>
+            <svg class="rk__iraq" viewBox="0 0 200 220" aria-hidden="true" focusable="false" data-iraq></svg>
+          </li>
+          <li class="rk rk--asset" data-stage="1">
+            <p class="rk__idx mono"><span>02</span> / Asset type</p>
+            <p class="rk__num" aria-hidden="true"><span class="rk__hash">#</span><span class="rk__digits"><span class="rk__ghost">3</span><span class="rk__val" data-final="3">3</span></span></p>
+            <h3 class="rk__name"><span class="sr-only">Number 3 worldwide — </span>Web Application</h3>
+            <p class="rk__desc"><b>Worldwide</b> · Asset type</p>
+          </li>
+          <li class="rk rk--owasp" data-stage="2">
+            <p class="rk__idx mono"><span>03</span> / OWASP</p>
+            <p class="rk__num" aria-hidden="true"><span class="rk__hash">#</span><span class="rk__digits"><span class="rk__ghost">4</span><span class="rk__val" data-final="4">4</span></span></p>
+            <h3 class="rk__name"><span class="sr-only">Number 4 worldwide — </span>Broken Access Control</h3>
+            <p class="rk__desc"><b>Worldwide</b> · OWASP category</p>
+          </li>
+          <li class="rk rk--response" data-stage="3">
+            <p class="rk__idx mono"><span>04</span> / Response</p>
+            <p class="rk__num" aria-hidden="true"><span class="rk__hash">#</span><span class="rk__digits"><span class="rk__ghost">12</span><span class="rk__val" data-final="12">12</span></span></p>
+            <h3 class="rk__name"><span class="sr-only">Number 12 — </span>Worldwide</h3>
+            <p class="rk__desc">Overall reputation ranking across vulnerability categories.</p>
+          </li>
+        </ol>
+
+        <nav class="rk-ledger" aria-label="Jump to ranking" data-rk-ledger>
+          <ol>
+            <li><button type="button" data-go="0" data-cursor="scan"><b>#1</b><span>Iraq</span></button></li>
+            <li><button type="button" data-go="1" data-cursor="scan"><b>#3</b><span>Web Application</span></button></li>
+            <li><button type="button" data-go="2" data-cursor="scan"><b>#4</b><span>Broken Access Control</span></button></li>
+            <li><button type="button" data-go="3" data-cursor="scan"><b>#12</b><span>Worldwide</span></button></li>
+          </ol>
+          <span class="rk-ledger__bar" aria-hidden="true"><i data-rk-bar></i></span>
+        </nav>
       </div>
-      <div class="ranking-note"><span>Ranking snapshot · Jul–Sep 2026</span><span>Positions are time-period-specific and can change.</span></div>
     </section>
 
-    <section class="wrap" id="contact" aria-labelledby="contact-title">
-      <div class="contact-grid">
-        <div class="reveal"><span class="label">03 / Contact</span><h2 class="contact-heading" id="contact-title">Let’s start<br>a <em>conversation.</em></h2><p class="contact-copy">For security research, responsible disclosure, and conversations about building more secure applications.</p></div>
-        <div class="contact-links reveal">
-          <a class="contact-link" href="mailto:imperror@wearehackerone.com"><div><strong>Email</strong><small>imperror@wearehackerone.com</small></div><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="contact-link" href="https://hackerone.com/imperror?type=user" target="_blank" rel="noopener noreferrer"><div><strong>HackerOne</strong><small>imperror</small></div><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="contact-link" href="https://instagram.com/jqd.u" target="_blank" rel="noopener noreferrer"><div><strong>Instagram</strong><small>@jqd.u</small></div><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="contact-link" href="https://wa.me/9647748014362" target="_blank" rel="noopener noreferrer"><div><strong>WhatsApp</strong><small>+964 774 801 4362</small></div><span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
+    <!-- ───────────── 04 · CONTACT ───────────── -->
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-section="contact">
+      <div class="contact__eye" aria-hidden="true" data-contact-eye></div>
+
+      <div class="contact__inner">
+        <p class="sec-label mono"><span>04</span><i></i>Contact</p>
+        <h2 class="contact__title" id="contact-title">Have something<br>worth finding?</h2>
+        <p class="contact__lead">If you’re building something that matters, I’d like to see how it breaks — and tell you before anyone else does.</p>
+
+        <ul class="contact__list">
+          <li>
+            <a class="cl" href="mailto:imperror@wearehackerone.com" data-cursor="link">
+              <span class="cl__k mono">Email</span>
+              <span class="cl__v">imperror@wearehackerone.com</span>
+              <span class="cl__a" aria-hidden="true">→</span>
+            </a>
+            <button class="copy" type="button" data-copy="imperror@wearehackerone.com" data-cursor="link" aria-label="Copy email address"><span>Copy</span></button>
+          </li>
+          <li>
+            <a class="cl" href="https://hackerone.com/imperror?type=user" target="_blank" rel="noopener noreferrer" data-cursor="link">
+              <span class="cl__k mono">HackerOne</span>
+              <span class="cl__v">hackerone.com/imperror</span>
+              <span class="cl__a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="cl" href="https://instagram.com/jqd.u" target="_blank" rel="noopener noreferrer" data-cursor="link">
+              <span class="cl__k mono">Instagram</span>
+              <span class="cl__v">@jqd.u</span>
+              <span class="cl__a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="cl" href="https://wa.me/9647748014362" target="_blank" rel="noopener noreferrer" data-cursor="link">
+              <span class="cl__k mono">WhatsApp</span>
+              <span class="cl__v">Message directly</span>
+              <span class="cl__a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+        <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
       </div>
+
+      <footer class="foot">
+        <p class="mono">© 2026 imperror — A.majeed</p>
+        <p class="mono foot__mid">HackerOne Response · Q3 2026</p>
+        <a class="mono foot__top" href="#home" data-cursor="link">Back to top ↑</a>
+      </footer>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>© 2026 imperror · A.majeed</span><span>Responsible Security Research</span><a href="#home">Back to top ↑</a></div></footer>
-  <script>
-    (() => {
-      'use strict';
-      /*
-       * PORTRAIT CONFIGURATION
-       * Place your photo beside index.html as profile.jpg. No HTML edits needed.
-       * Change position to adjust the focal point: "50% 25%" favors the upper face.
-       * Use fit: "contain" to show the complete image without cropping.
-       * The abstract monogram remains visible if the file is absent or invalid.
-       */
-      const PORTRAIT = { src: 'profile.jpg', position: '50% 35%', fit: 'cover' };
-      const image = document.querySelector('.portrait-image');
-      const viewport = document.querySelector('.portrait-viewport');
-      viewport.style.setProperty('--portrait-position', PORTRAIT.position);
-      viewport.style.setProperty('--portrait-fit', PORTRAIT.fit);
-      const showPhoto = () => {
-        if (!image.naturalWidth) return;
-        image.hidden = false;
-        viewport.classList.add('has-photo');
-      };
-      image.addEventListener('load', showPhoto);
-      image.addEventListener('error', () => {
-        image.hidden = true;
-        viewport.classList.remove('has-photo');
-      });
-      image.src = PORTRAIT.src;
-      if (image.complete) showPhoto();
 
-      const root = document.documentElement;
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      const fine = matchMedia('(hover: hover) and (pointer: fine)');
-      const motion = document.querySelector('.motion');
-      let manuallyPaused = false;
-      const motionAllowed = () => !reduced.matches && !manuallyPaused;
-      function syncMotion() {
-        const paused = !motionAllowed();
-        root.classList.toggle('motion-paused', paused);
-        motion.textContent = paused ? 'Motion off' : 'Pause motion';
-        motion.setAttribute('aria-pressed', String(paused));
-        motion.setAttribute('aria-label', paused ? 'Resume animations' : 'Pause animations');
-        motion.disabled = reduced.matches;
-        if (reduced.matches) motion.setAttribute('aria-label', 'Motion disabled by your system preference');
-      }
-      motion.hidden = false;
-      motion.addEventListener('click', () => { manuallyPaused = !manuallyPaused; syncMotion(); });
-      reduced.addEventListener('change', syncMotion);
-      syncMotion();
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><svg viewBox="-32 -32 64 64"><circle r="30" class="cursor__circle"/><g class="cursor__ticks"></g></svg></div>
+    <span class="cursor__label mono"></span>
+  </div>
 
-      const menu = document.querySelector('.menu');
-      const nav = document.querySelector('#navigation');
-      function closeMenu(restoreFocus = false) {
-        nav.classList.remove('open');
-        menu.setAttribute('aria-expanded', 'false');
-        menu.textContent = 'Menu';
-        if (restoreFocus) menu.focus();
-      }
-      menu.addEventListener('click', () => {
-        const open = nav.classList.toggle('open');
-        menu.setAttribute('aria-expanded', String(open));
-        menu.textContent = open ? 'Close' : 'Menu';
-      });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu(true);
-      });
-      document.addEventListener('click', event => {
-        if (!event.target.closest('.header')) closeMenu();
-      });
-      document.querySelector('.header').addEventListener('focusout', event => {
-        if (event.relatedTarget && !event.relatedTarget.closest('.header')) closeMenu();
-      });
-      matchMedia('(min-width: 761px)').addEventListener('change', () => closeMenu());
-
-      if ('IntersectionObserver' in window) {
-        const reveal = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.remove('pending');
-            entry.target.classList.add('visible');
-            reveal.unobserve(entry.target);
-          });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal').forEach(element => {
-          if (motionAllowed()) element.classList.add('pending');
-          reveal.observe(element);
-        });
-        const navLinks = [...nav.querySelectorAll('a')];
-        const sectionObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach(link => {
-              if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
-              else link.removeAttribute('aria-current');
-            });
-          });
-        }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
-        document.querySelectorAll('main > section').forEach(section => sectionObserver.observe(section));
-      }
-
-      const portrait = document.querySelector('.portrait-shell');
-      portrait.addEventListener('pointermove', event => {
-        if (!motionAllowed() || !fine.matches) return;
-        const bounds = portrait.getBoundingClientRect();
-        const tilt = ((event.clientX - bounds.left) / bounds.width - .5) * 10;
-        portrait.style.setProperty('--tilt', tilt.toFixed(2) + 'deg');
-      }, { passive: true });
-      portrait.addEventListener('pointerleave', () => portrait.style.removeProperty('--tilt'));
-    })();
-  </script>
+  <noscript>
+    <style>.gl,.cursor,.rail,.sweep,.veil{display:none!important}</style>
+  </noscript>
 </body>
 </html>

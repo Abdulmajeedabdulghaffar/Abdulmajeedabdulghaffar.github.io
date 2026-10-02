@@ -1,0 +1,22 @@
+# imperror — A.majeed
+
+> Personal site of imperror (A.majeed): bug bounty hunter and cybersecurity researcher specializing in web application security.
+
+Focus areas: broken access control, IDOR / BOLA, authorization testing, business logic vulnerabilities, API security, SSRF, authentication and session security, JavaScript analysis, responsible disclosure.
+
+HackerOne Response — Q3 2026 (verified rankings):
+- #1 in Iraq (country ranking based on reputation)
+- #3 worldwide — Web Application (asset type)
+- #4 worldwide — Broken Access Control (OWASP category)
+- #12 worldwide — overall response reputation across vulnerability categories
+
+## Links
+
+- [HackerOne profile](https://hackerone.com/imperror?type=user): public researcher profile
+- [Instagram](https://instagram.com/jqd.u): @jqd.u
+- [Website](https://imperror.me/): this site
+
+## Contact
+
+- Email: imperror@wearehackerone.com
+- WhatsApp: https://wa.me/9647748014362
