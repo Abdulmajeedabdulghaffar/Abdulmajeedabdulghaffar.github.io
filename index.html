@@ -1,165 +1,389 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>imperror — A.majeed · Bug Bounty Hunter</title>
-  <meta name="description" content="imperror (A.majeed) — Bug Bounty Hunter and Cybersecurity Researcher. #1 in Iraq, #3 worldwide in Web Application, #4 worldwide in Broken Access Control." />
-  <meta name="theme-color" content="#03060b" />
-  <meta property="og:title" content="imperror — A.majeed" />
-  <meta property="og:description" content="Bug Bounty Hunter · Cybersecurity Researcher. #1 Iraq · #3 Worldwide Web Application." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303060b'/%3E%3Cpath d='M8 32c8-11 16-16 24-16s16 5 24 16c-8 11-16 16-24 16S16 43 8 32z' fill='none' stroke='%237cc6ff' stroke-width='3'/%3E%3Cpath d='M32 20c3 4 4 8 4 12s-1 8-4 12c-3-4-4-8-4-12s1-8 4-12z' fill='%23bfe6ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="/assets/index-Dmynnd4Y.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BaZhdobC.css">
+  <title>imperror (A.majeed) — باحث أمن سيبراني</title>
+  <meta name="description" content="imperror (A.majeed) — باحث أمن سيبراني | صائد مكافآت (Bounty Hunter). المصنف الأول على مستوى العراق على HackerOne." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:locale" content="ar_IQ" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="imperror (A.majeed)" />
+  <meta property="og:description" content="باحث أمن سيبراني | صائد مكافآت (Bounty Hunter)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Crect x='22' y='22' width='20' height='20' transform='rotate(45 32 32)' fill='none' stroke='%23c9a45c' stroke-width='3'/%3E%3C/svg%3E" />
+  <!-- set the saved language's direction before first paint (no layout flip) -->
+  <script>
+    try {
+      if (localStorage.getItem('imperror:lang') === 'en' || /[?&]lang=en\b/.test(location.search)) {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+      }
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="/assets/index-CVvTqjoC.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DHzxpKr6.css">
 </head>
 <body>
-  <!-- loader -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <svg class="loader__eye" viewBox="0 0 120 60" aria-hidden="true">
-        <path class="loader__lid" d="M4 30C24 8 44 2 60 2s36 6 56 28C96 52 76 58 60 58S24 52 4 30z" />
-        <path class="loader__iris" d="M60 10c6 7 8 13 8 20s-2 13-8 20c-6-7-8-13-8-20s2-13 8-20z" />
-      </svg>
-      <p class="loader__phrase">We see you, <em>even when the whole world tries to ignore you.</em></p>
-      <div class="loader__name">IMPERROR</div>
-      <div class="loader__bar"><span id="loaderBar"></span></div>
-      <div class="loader__meta"><span id="loaderText">Awakening the dragon</span><span id="loaderPct">0%</span></div>
-    </div>
-  </div>
+  <a class="skip" href="#summary" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
-  <canvas id="webgl" aria-hidden="true"></canvas>
-  <div class="scrim" aria-hidden="true"></div>
+  <!-- the crimson light: it appears only when the visitor reaches the rankings -->
+  <div class="power" aria-hidden="true"></div>
 
-  <!-- navigation -->
-  <header class="nav" id="nav" inert>
-    <a href="#home" class="nav__brand" data-link>
-      <svg viewBox="0 0 64 40" class="nav__mark" aria-hidden="true">
-        <path d="M2 20C12 7 22 2 32 2s20 5 30 18C52 33 42 38 32 38S12 33 2 20z" />
-        <path class="iris" d="M32 7c4 4.5 5 8.5 5 13s-1 8.5-5 13c-4-4.5-5-8.5-5-13s1-8.5 5-13z" />
-      </svg>
-      <span>imperror</span>
+  <!-- ───────── التنقّل ───────── -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#about" aria-label="imperror — العودة إلى الأعلى" data-i18n-aria="brandAria">
+      <i class="nav__mark" aria-hidden="true"></i><span dir="ltr">imperror</span>
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#home" data-link data-nav="home"><i>01</i>Home</a>
-      <a href="#about" data-link data-nav="about"><i>02</i>About</a>
-      <a href="#rankings" data-link data-nav="rankings"><i>03</i>Rankings</a>
-      <a href="#contact" data-link data-nav="contact"><i>04</i>Contact</a>
+    <nav class="nav__links" aria-label="الأقسام" data-i18n-aria="navAria">
+      <a href="#about" data-nav="about" data-i18n="nav.about">ملخص عني</a>
+      <a href="#stats" data-nav="stats" data-i18n="nav.stats">الإحصائيات</a>
+      <a href="#platforms" data-nav="platforms" data-i18n="nav.platforms">المنصات</a>
+      <a href="#skills" data-nav="skills" data-i18n="nav.skills">المهارات</a>
+      <a href="#rankings" data-nav="rankings" data-i18n="nav.rankings">التصنيفات</a>
+      <a href="#contact" data-nav="contact" data-i18n="nav.contact">تواصل معي</a>
     </nav>
-    <button class="sound" id="soundBtn" type="button" aria-pressed="false">
+    <button class="lang" id="langBtn" type="button"><span class="lang__en" lang="en">EN</span><span class="lang__ar" lang="ar">عربي</span></button>
+    <button class="sound" id="soundBtn" type="button" aria-label="الصوت المحيطي" aria-pressed="false" title="الصوت المحيطي">
       <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="sound__label">Sound</span>
     </button>
-    <div class="nav__status"><span class="dot"></span>Hunting</div>
-    <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="nav__menu" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </header>
-  <div class="menu" id="menu" aria-hidden="true" inert>
-    <a href="#home" data-link><i>01</i>Home</a>
-    <a href="#about" data-link><i>02</i>About</a>
-    <a href="#rankings" data-link><i>03</i>Rankings</a>
-    <a href="#contact" data-link><i>04</i>Contact</a>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="الأقسام (الجوال)" data-i18n-aria="menuAria">
+      <a href="#about"><i>01</i><span data-i18n="menu.about">ملخص عني</span></a>
+      <a href="#stats"><i>02</i><span data-i18n="menu.stats">الإحصائيات على HackerOne</span></a>
+      <a href="#platforms"><i>03</i><span data-i18n="menu.platforms">أبرز المنصات</span></a>
+      <a href="#skills"><i>04</i><span data-i18n="menu.skills">المهارات التقنية</span></a>
+      <a href="#rankings"><i>05</i><span data-i18n="menu.rankings">الإنجازات والتصنيفات</span></a>
+      <a href="#contact"><i>06</i><span data-i18n="menu.contact">تواصل معي</span></a>
+    </nav>
   </div>
 
-  <!-- scroll rail -->
-  <div class="rail" aria-hidden="true">
-    <div class="rail__track"><span id="railFill"></span></div>
-  </div>
+  <!-- مؤشر الأقسام (الشاشات الكبيرة) -->
+  <ol class="rail" aria-hidden="true">
+    <li data-for="about"><span data-i18n="nav.about">ملخص عني</span></li>
+    <li data-for="stats"><span data-i18n="nav.stats">الإحصائيات</span></li>
+    <li data-for="platforms"><span data-i18n="nav.platforms">المنصات</span></li>
+    <li data-for="skills"><span data-i18n="nav.skills">المهارات</span></li>
+    <li data-for="rankings"><span data-i18n="nav.rankings">التصنيفات</span></li>
+    <li data-for="contact"><span data-i18n="nav.contact">تواصل معي</span></li>
+  </ol>
 
-  <main inert>
-    <!-- HERO -->
-    <section class="hero" id="home" data-section="home">
-      <div class="hero__content">
-        <p class="hero__phrase reveal">We see you,<br /><em>even when the whole world tries to ignore&nbsp;you.</em></p>
-        <h1 class="hero__title" aria-label="imperror"><span class="hero__title-inner" data-split>IMPERROR</span></h1>
-        <p class="hero__name reveal"><em>A.majeed</em></p>
-        <p class="kicker reveal"><span>Bug Bounty Hunter</span><span class="sep"></span><span>Cybersecurity Researcher</span></p>
-        <div class="hero__cta reveal">
-          <a class="btn btn--primary" href="#rankings" data-link><span>View Rankings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          <a class="btn btn--ghost" href="#contact" data-link><span>Get in touch</span></a>
+  <main>
+    <!-- 01 ───────── ملخص عني ───────── -->
+    <section class="about" id="about" data-section="about" aria-labelledby="heroName">
+      <div class="hero">
+        <!-- gold emblem: layered diamonds and rings turning slowly, a glowing core -->
+        <div class="hero__emblem" aria-hidden="true">
+          <svg viewBox="0 0 600 600">
+            <defs>
+              <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6e3b4" />
+                <stop offset="0.45" stop-color="#c9a45c" />
+                <stop offset="0.7" stop-color="#f1d79c" />
+                <stop offset="1" stop-color="#8a6a2f" />
+              </linearGradient>
+              <radialGradient id="g-core">
+                <stop offset="0" stop-color="#fff3d1" />
+                <stop offset="0.35" stop-color="#ecd29a" stop-opacity="0.9" />
+                <stop offset="1" stop-color="#c9a45c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle class="e-ring e-faint" cx="300" cy="300" r="292" />
+            <circle class="e-ticks" cx="300" cy="300" r="272" />
+            <g class="e-spin e-slow">
+              <polygon class="e-line" points="300,46 554,300 300,554 46,300" />
+              <circle class="e-dot" cx="300" cy="46" r="4" /><circle class="e-dot" cx="554" cy="300" r="4" />
+              <circle class="e-dot" cx="300" cy="554" r="4" /><circle class="e-dot" cx="46" cy="300" r="4" />
+            </g>
+            <g class="e-spin e-rev">
+              <rect class="e-line e-soft" x="132" y="132" width="336" height="336" />
+              <rect class="e-line e-soft" x="150" y="150" width="300" height="300" transform="rotate(45 300 300)" />
+            </g>
+            <circle class="e-ring" cx="300" cy="300" r="168" />
+            <g class="e-spin e-fast">
+              <circle class="e-dash" cx="300" cy="300" r="206" />
+              <circle class="e-orb" cx="300" cy="94" r="5" />
+            </g>
+            <g class="e-spin e-rev-fast">
+              <circle class="e-orb e-orb--sm" cx="468" cy="300" r="3.5" />
+            </g>
+            <polygon class="e-line e-strong" points="300,196 404,300 300,404 196,300" />
+            <polygon class="e-line" points="300,228 372,300 300,372 228,300" />
+            <circle class="e-core" cx="300" cy="300" r="120" />
+            <polygon class="e-gem" points="300,262 338,300 300,338 262,300" />
+          </svg>
+        </div>
+        <div class="hero__content">
+          <p class="hero__index in-seq"><span>01</span><b data-i18n="nav.about">ملخص عني</b></p>
+          <h1 class="hero__name in-seq" id="heroName" dir="ltr">A.majeed</h1>
+          <p class="hero__alias in-seq" dir="ltr">imperror</p>
+          <p class="hero__title in-seq"><span data-i18n="hero.role">باحث أمن سيبراني</span><i aria-hidden="true"></i><span data-i18n="hero.hunter">صائد مكافآت <bdi dir="ltr">(Bounty Hunter)</bdi></span></p>
+          <p class="hero__motto in-seq" data-i18n="hero.motto">أرى نقاط الضعف حيث يرى الآخرون الأمان.</p>
+          <div class="hero__cta in-seq">
+            <a class="btn btn--primary" href="#summary"><span data-i18n="summary.h">نبذة عني</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+            <a class="btn btn--ghost" href="https://hackerone.com/imperror" target="_blank" rel="noopener">
+              <svg class="h1mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2.6h3.3v18.8H5.2zM10.4 9.9l5.7-2.6v14.1h-3.3V12l-2.4 1.1z" /></svg>
+              <span data-i18n="hero.h1">ملفي على HackerOne</span><span class="sr-only" data-i18n="newTab"> (يفتح في نافذة جديدة)</span>
+            </a>
+          </div>
+          <ul class="hero__links in-seq" aria-label="روابط التواصل" data-i18n-aria="linksAria">
+            <li><a href="mailto:imperror@wearehackerone.com" aria-label="البريد الإلكتروني imperror@wearehackerone.com" data-i18n-aria="emailAria" title="imperror@wearehackerone.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></svg></a></li>
+            <li><a href="https://wa.me/9647723486482" target="_blank" rel="noopener" aria-label="واتساب (يفتح في نافذة جديدة)" data-i18n-aria="waAria" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6z" /><path d="M9 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.5.8-.6.4-1.4.5-2.1.3-2.6-.8-4.6-2.8-5.5-5.4-.2-.7-.1-1.5.2-2.1z" /></svg></a></li>
+            <li><a href="https://instagram.com/jqd.u" target="_blank" rel="noopener" aria-label="إنستغرام jqd.u (يفتح في نافذة جديدة)" data-i18n-aria="igAria" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" /></svg></a></li>
+          </ul>
+        </div>
+        <a class="scroll-cue" href="#summary" aria-label="الانتقال إلى نبذة عني" data-i18n-aria="cueAria"><i></i></a>
+      </div>
+
+      <div class="wrap summary" id="summary">
+        <header class="sec-head reveal">
+          <h2 id="h-summary" data-i18n="summary.h">نبذة عني</h2>
+        </header>
+        <div class="summary__body">
+          <p class="summary__lead reveal" data-i18n="summary.lead">باحث أمن سيبراني متخصص في أمن المواقع وتطبيقات الويب، أعمل على إجراء اختبارات أمنية وتنفيذ سيناريوهات هجومية واقعية على المواقع والتطبيقات التابعة لكبرى الشركات العالمية، بهدف تقييم أنظمتها الأمنية، واكتشاف الأخطاء والثغرات الأمنية، وتحديد مدى خطورتها وتأثيرها، ومتابعة معالجتها حتى إصلاحها بالكامل، لضمان أعلى مستويات الحماية وتعزيز أمن الأنظمة والحفاظ على خصوصية بيانات المستخدمين.</p>
+          <h3 class="summary__focus-title reveal" data-i18n="summary.focus">أركّز في عملي على:</h3>
+          <ul class="focus">
+            <li class="reveal" data-i18n="focus.1">التأكد من أن كل مستخدم لا يستطيع الوصول إلا إلى بياناته وصلاحياته فقط، فلا يمكنه مثلًا رؤية حساب شخص آخر أو التحكم به.</li>
+            <li class="reveal" data-i18n="focus.2">اكتشاف الأخطاء في طريقة عمل الموقع نفسه، مثل إمكانية التلاعب بالأسعار أو تجاوز خطوات يُفترض أنها إلزامية.</li>
+            <li class="reveal" data-i18n="focus.3">فحص أنظمة تسجيل الدخول للتأكد من أنه لا يمكن سرقة حسابات المستخدمين.</li>
+            <li class="reveal" data-i18n="focus.4">فحص الأنظمة الخلفية التي تتواصل من خلالها التطبيقات مع خوادم الشركة.</li>
+          </ul>
+          <p class="summary__manual reveal" data-i18n="summary.manual">أفحص كل موقع يدويًا وبدقة بدل الاعتماد على الأدوات الآلية فقط، وأتأكد من خطورة كل ثغرة قبل الإبلاغ عنها.</p>
         </div>
       </div>
-      <div class="hero__badges reveal" aria-hidden="true">
-        <div class="badge"><b>#1</b><span>Iraq</span></div>
-        <div class="badge"><b>#3</b><span>Worldwide · Web App</span></div>
-      </div>
-      <div class="scroll-cue" aria-hidden="true"><span>Scroll to awaken</span><i></i></div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about" id="about" data-section="about">
-      <div class="about__inner">
-        <p class="label reveal"><i>02</i>About me</p>
-        <h2 class="about__title reveal">Every boundary is a promise.<br /><em>I find the ones that break.</em></h2>
-        <div class="about__body">
-          <p class="about__lead reveal">Scanners read code. <strong>I read intent.</strong></p>
-          <p class="reveal">I study how an application behaves — what it believes about who you are, what it lets you touch, and where its logic quietly forgets its own rules.</p>
-          <p class="reveal">I'm <strong>A.majeed</strong>, known as <strong>imperror</strong>. Every finding is reported responsibly, so the people who built the system can fix it first.</p>
+    <!-- 02 ───────── الإحصائيات على HackerOne ───────── -->
+    <section class="sec" id="stats" data-section="stats" aria-labelledby="h-stats">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>02</span>HackerOne</p>
+          <h2 id="h-stats" data-i18n="stats.h">الإحصائيات على HackerOne <span class="paren">(حتى الآن)</span></h2>
+        </header>
+        <div class="stats">
+          <div class="stat reveal">
+            <span class="stat__num" data-count="39">39</span>
+            <span class="stat__label" data-i18n="stats.vulns">ثغرة مكتشفة</span>
+            <span class="stat__sub" data-i18n="stats.sofar">حتى الآن</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__num" data-count="23">23</span>
+            <span class="stat__label" data-i18n="stats.thanks">شكر رسمي مستلَم</span>
+            <span class="stat__sub" data-i18n="stats.sofar">حتى الآن</span>
+          </div>
         </div>
-        <div class="focus__head reveal">
-          <h3>Web application security, studied by hand.</h3>
-          <p>Light the scales to read what I look for.</p>
-        </div>
-        <ul class="focus">
-          <li class="focus__item reveal" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 8h18M7 21h10M9 18v3M15 18v3" /></svg>
-            <div><h3>Web Application Security</h3><p>Deep, manual testing of modern web apps and their APIs.</p></div>
-          </li>
-          <li class="focus__item reveal" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 7.5-2" /><circle cx="12" cy="15.5" r="1.5" /></svg>
-            <div><h3>Broken Access Control</h3><p>IDORs, privilege escalation and authorization bypasses.</p></div>
-          </li>
-          <li class="focus__item reveal" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
-            <div><h3>Authentication &amp; Logic</h3><p>Session handling, account takeover paths and business-logic flaws.</p></div>
-          </li>
-          <li class="focus__item reveal" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" /><path d="M8 9h8M8 12h5" /></svg>
-            <div><h3>Responsible Disclosure</h3><p>Clear, reproducible reports written for the teams that fix them.</p></div>
-          </li>
+      </div>
+    </section>
+
+    <!-- 03 ───────── أبرز المنصات ───────── -->
+    <section class="sec" id="platforms" data-section="platforms" aria-labelledby="h-platforms">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>03</span><b data-i18n="nav.platforms">المنصات</b></p>
+          <h2 id="h-platforms" data-i18n="platforms.h">أبرز المنصات التي أجريت عليها عمليات اختراق ناجحة</h2>
+        </header>
+        <ul class="platforms">
+          <li class="platform reveal"><span class="platform__logo platform__logo--icon"><img src="/img/logos/tiktok.svg" alt="TikTok" width="160" height="48" loading="lazy" decoding="async"></span><h3 dir="ltr">TikTok</h3><p data-i18n="pf.tiktok">منصة التواصل الاجتماعي العالمية</p></li>
+          <li class="platform platform--group reveal"><span class="platform__logo"><img src="/img/logos/ferrero.svg" alt="Ferrero" width="160" height="48" loading="lazy" decoding="async"></span><h3 dir="ltr">Ferrero</h3><p data-i18n="pf.ferrero">مجموعة الحلويات العالمية، مالكة علامتَي <bdi dir="ltr">Kinder</bdi> و<bdi dir="ltr">Nutella</bdi></p><ul class="brands" aria-label="Kinder · Nutella"><li><span class="brands__logo"><img src="/img/logos/kinder.svg" alt="" width="120" height="28" loading="lazy" decoding="async"></span><b dir="ltr">Kinder</b></li><li><span class="brands__logo"><img src="/img/logos/nutella.svg" alt="" width="120" height="28" loading="lazy" decoding="async"></span><b dir="ltr">Nutella</b></li></ul></li>
+          <li class="platform reveal"><span class="platform__logo"><img src="/img/logos/fiserv.svg" alt="Fiserv" width="160" height="48" loading="lazy" decoding="async"></span><h3 dir="ltr">Fiserv</h3><p data-i18n="pf.fiserv">من أكبر شركات التقنية المالية والمدفوعات في العالم</p></li>
+          <li class="platform reveal"><span class="platform__logo"><img src="/img/logos/indrive.svg" alt="inDrive" width="160" height="48" loading="lazy" decoding="async"></span><h3 dir="ltr">inDrive</h3><p data-i18n="pf.indrive">تطبيق النقل وحجز الرحلات العالمي</p></li>
+          <li class="platform reveal"><span class="platform__logo platform__logo--icon"><img src="/img/logos/dod-seal.png" alt="U.S. Department of Defense seal" width="160" height="48" loading="lazy" decoding="async"></span><h3 dir="ltr">U.S. DoD</h3><p data-i18n="pf.dod">برنامج الإفصاح عن الثغرات التابع لوزارة الدفاع الأمريكية <bdi dir="ltr">(DIB-VDP)</bdi></p></li>
+          <li class="platform reveal"><span class="platform__logo"><img src="/img/logos/ticketmaster.svg" alt="Ticketmaster" width="160" height="48" loading="lazy" decoding="async"></span><h3 dir="ltr">Live Nation</h3><p data-i18n="pf.livenation">الشركة العالمية الرائدة في الحفلات وبيع التذاكر <bdi dir="ltr">(Ticketmaster)</bdi></p></li>
         </ul>
       </div>
     </section>
 
-    <!-- RANKINGS (pinned cinematic) -->
-    <section class="rankings" id="rankings" data-section="rankings" aria-labelledby="rankingsTitle">
-      <div class="stage" id="stage">
-        <div class="stage__intro" id="stageIntro">
-          <p class="label"><i>03</i>Rankings</p>
-          <h2 id="rankingsTitle">The Hall of <em>Rankings</em></h2>
-          <p class="stage__sub">Earned in the arena of real-world bug bounty.</p>
+    <!-- 04 ───────── المهارات التقنية ───────── -->
+    <section class="sec" id="skills" data-section="skills" aria-labelledby="h-skills">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>04</span><b data-i18n="nav.skills">المهارات</b></p>
+          <h2 id="h-skills" data-i18n="skills.h">المهارات التقنية</h2>
+        </header>
+        <div class="skills">
+          <article class="skill reveal">
+            <p class="skill__idx" dir="ltr">01</p>
+            <h3><span class="en" dir="ltr">Web Application Security</span><span class="ar-only">أمن تطبيقات الويب</span></h3>
+            <ul>
+              <li><span class="en" dir="ltr">Broken Access Control</span><p data-i18n="sk.bac"><b>كسر التحكم بالوصول:</b> الوصول إلى صفحات أو وظائف غير مسموح للمستخدم باستخدامها، مثل لوحة تحكم المدير.</p></li>
+              <li><span class="en" dir="ltr">IDOR / BOLA</span><p data-i18n="sk.idor"><b>الإشارة المباشرة غير الآمنة للكائنات:</b> إمكانية الوصول إلى بيانات مستخدمين آخرين أو مؤسسات أخرى بمجرد تغيير رقم أو معرّف بسيط.</p></li>
+              <li><span class="en" dir="ltr">Privilege Escalation &amp; Authorization Bypass</span><p data-i18n="sk.priv"><b>تصعيد الصلاحيات وتجاوز التفويض:</b> أن يحصل مستخدم عادي على صلاحيات أعلى من صلاحياته، كصلاحيات المشرف.</p></li>
+              <li><span class="en" dir="ltr">Business Logic Flaws</span><p data-i18n="sk.logic"><b>ثغرات منطق الأعمال:</b> استغلال طريقة (آلية) عمل الموقع أو البرنامج لتوليد سيناريوهات هجومية على المنصة أو البرنامج نفسه.</p></li>
+            </ul>
+          </article>
+          <article class="skill reveal">
+            <p class="skill__idx" dir="ltr">02</p>
+            <h3><span class="en" dir="ltr">API &amp; Authentication</span><span class="ar-only">أمن الواجهات والمصادقة</span></h3>
+            <ul>
+              <li><span class="en" dir="ltr">API Security</span><p data-i18n="sk.api"><b>أمن واجهات البرمجة:</b> فحص القنوات الخلفية التي يتبادل التطبيق من خلالها البيانات مع خوادم الشركة، للتأكد من أنها لا تسرّب معلومات.</p></li>
+              <li><span class="en" dir="ltr">Authentication &amp; Session Weaknesses</span><p data-i18n="sk.auth"><b>ضعف المصادقة وإدارة الجلسات:</b> أخطاء في تسجيل الدخول أو الخروج تسمح بدخول حساب دون كلمة المرور الصحيحة.</p></li>
+              <li><span class="en" dir="ltr">Account Takeover (ATO)</span><p data-i18n="sk.ato"><b>الاستيلاء على الحسابات:</b> السيطرة الكاملة على حساب شخص آخر دون علمه.</p></li>
+            </ul>
+          </article>
+          <article class="skill reveal">
+            <p class="skill__idx" dir="ltr">03</p>
+            <h3><span class="en" dir="ltr">Methodology</span><span class="ar-only">المنهجية</span></h3>
+            <ul>
+              <li><span class="en" dir="ltr">Manual Testing</span><p data-i18n="sk.manual"><b>الاختبار اليدوي المعمّق:</b> فحص كل جزء من الموقع يدويًا وبدقة، بدل الاعتماد على الأدوات الآلية فقط.</p></li>
+              <li><span class="en" dir="ltr">Application Behavior Analysis</span><p data-i18n="sk.behavior"><b>تحليل سلوك التطبيق:</b> مراقبة طريقة استجابة التطبيق لكل خطوة لاكتشاف أي تصرّف غير متوقع.</p></li>
+              <li><span class="en" dir="ltr">Impact Validation</span><p data-i18n="sk.impact"><b>التحقق من الأثر الفعلي للثغرة:</b> التأكد من خطورة الثغرة وما قد يحدث لو استغلها مخترق حقيقي.</p></li>
+              <li><span class="en" dir="ltr">Responsible Disclosure</span><p data-i18n="sk.disclosure"><b>كتابة تقارير واضحة ضمن الإفصاح المسؤول:</b> إبلاغ الشركة بالثغرة بشكل رسمي وسرّي مع خطوات واضحة حتى تُصلحها.</p></li>
+            </ul>
+          </article>
         </div>
-
-        <div class="captions" id="captions"></div>
-
-        <ol class="ticks" id="ticks" aria-hidden="true"></ol>
       </div>
-      <ul class="sr-only" id="rankList"></ul>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact" data-section="contact">
-      <div class="contact__inner">
-        <p class="label reveal"><i>04</i>Contact</p>
-        <h2 class="contact__title reveal">Let's talk <em>security</em>.</h2>
-        <p class="contact__lead reveal">Private programs, collaborations, or a vulnerability you'd like a second pair of eyes on — reach out.</p>
-        <div class="links" role="list">
-          <a class="link reveal" id="lnkWhatsapp" href="#" target="_blank" rel="noopener" role="listitem" aria-label="WhatsApp" title="WhatsApp">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6z" /><path d="M9 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.5.8-.6.4-1.4.5-2.1.3-2.6-.8-4.6-2.8-5.5-5.4-.2-.7-.1-1.5.2-2.1z" /></svg>
-          </a>
-          <a class="link reveal" id="lnkInstagram" href="#" target="_blank" rel="noopener" role="listitem" aria-label="Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
-          </a>
-          <a class="link reveal" id="lnkEmail" href="#" role="listitem" aria-label="Email" title="Email">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></svg>
-          </a>
-        </div>
+    <!-- 05 ───────── الإنجازات والتصنيفات — its own crimson theme: the dragon × atom ───────── -->
+    <section class="sec rankings" id="rankings" data-section="rankings" aria-labelledby="h-rankings">
+      <div class="wrap">
+        <header class="rk__head reveal">
+          <p class="rk__kicker" dir="ltr"><span>05</span>HACKERONE RESPONSE · Q3 2026</p>
+          <h2 id="h-rankings" data-i18n="rk.h">الإنجازات والتصنيفات</h2>
+          <p class="rk__orn" aria-hidden="true"><i></i><b></b><i></i></p>
+          <p class="sec-sub" dir="ltr">imperror (A.majeed)</p>
+        </header>
+
+        <!-- the crown achievement: #1 in Iraq -->
+        <article class="champ reveal">
+          <i class="champ__corner" aria-hidden="true"></i><i class="champ__corner" aria-hidden="true"></i><i class="champ__corner" aria-hidden="true"></i><i class="champ__corner" aria-hidden="true"></i>
+          <figure class="champ__art" aria-hidden="true">
+            <!-- the stage breathes slowly; the orbits/electrons and smoke are aligned to the artwork (640×960 space) -->
+            <div class="champ__stage">
+              <img src="/img/dragon-atom-1024.webp" srcset="/img/dragon-atom-640.webp 640w, /img/dragon-atom-1024.webp 1024w" sizes="(max-width: 900px) 80vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async" />
+              <i class="champ__core"></i>
+              <svg class="champ__orbits" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="g-electron">
+                    <stop offset="0" stop-color="#ffffff" />
+                    <stop offset="0.35" stop-color="#fff0c4" />
+                    <stop offset="1" stop-color="#e2b764" stop-opacity="0" />
+                  </radialGradient>
+                  <path id="orb-a" d="M123 488a205 70 0 1 0 410 0a205 70 0 1 0 -410 0" />
+                  <path id="orb-b" d="M113 488a215 62 0 1 0 430 0a215 62 0 1 0 -430 0" />
+                  <path id="orb-c" d="M258 488a70 175 0 1 0 140 0a70 175 0 1 0 -140 0" />
+                </defs>
+                <g class="orbits-sway">
+                  <g transform="rotate(14 328 488)">
+                    <use href="#orb-a" class="orb-path" />
+                    <circle class="electron" r="13"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#orb-a" /></animateMotion></circle>
+                    <circle class="electron" r="9"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#orb-a" /></animateMotion></circle>
+                  </g>
+                  <g transform="rotate(-27 328 488)">
+                    <use href="#orb-b" class="orb-path" />
+                    <circle class="electron" r="12"><animateMotion dur="7.5s" begin="-1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#orb-b" /></animateMotion></circle>
+                    <circle class="electron" r="8"><animateMotion dur="7.5s" begin="-4.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#orb-b" /></animateMotion></circle>
+                  </g>
+                  <g transform="rotate(-12 328 488)">
+                    <use href="#orb-c" class="orb-path" />
+                    <circle class="electron" r="11"><animateMotion dur="5s" begin="-2s" repeatCount="indefinite"><mpath href="#orb-c" /></animateMotion></circle>
+                  </g>
+                </g>
+              </svg>
+              <canvas class="champ__smoke"></canvas>
+            </div>
+          </figure>
+          <div class="champ__body">
+            <p class="champ__flag" dir="ltr">IRAQ · NATIONAL RANK</p>
+            <span class="champ__num" dir="ltr"><small>#</small>1</span>
+            <h3 class="champ__where" data-i18n="rk.where">المصنف الأول على مستوى العراق</h3>
+            <p class="champ__desc" data-i18n="rk.desc">الباحث الأعلى تصنيفًا على مستوى البلد</p>
+          </div>
+        </article>
+
+        <!-- shared gold "metal" gradients for the award emblems -->
+        <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="gm-face" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff1c9" /><stop offset="0.28" stop-color="#e6c37c" />
+              <stop offset="0.55" stop-color="#a87d36" /><stop offset="0.78" stop-color="#e9cc8c" /><stop offset="1" stop-color="#7a5a24" />
+            </linearGradient>
+            <linearGradient id="gm-edge" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff4d6" /><stop offset="1" stop-color="#9a7434" />
+            </linearGradient>
+            <linearGradient id="gm-gloss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="gm-inner" cx="0.5" cy="0.35" r="0.7">
+              <stop offset="0" stop-color="#2a2114" /><stop offset="1" stop-color="#0b0906" />
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <!-- worldwide rankings: one award plaque each -->
+        <ul class="ranks">
+          <li class="rank reveal">
+            <span class="rank__ghost" dir="ltr" aria-hidden="true">03</span>
+            <span class="rank__emblem emb-shield" aria-hidden="true"><svg viewBox="0 0 120 120">
+              <path class="emb-metal" d="M60 6 101 21v37c0 27-18 46-41 56C37 104 19 85 19 58V21Z" />
+              <path class="emb-well" d="M60 17 91 28v30c0 21-14 36-31 44-17-8-31-23-31-44V28Z" />
+              <g class="emb-globe">
+                <circle cx="60" cy="58" r="19" />
+                <ellipse class="emb-meridian" cx="60" cy="58" rx="9" ry="19" />
+                <path d="M41 58h38M44 48h32M44 68h32M60 39v38" />
+              </g>
+              <path class="emb-gloss" d="M60 9 98 23v14C82 31 50 31 22 44V23Z" />
+            </svg></span>
+            <span class="rank__num" dir="ltr"><small>#</small>3</span>
+            <span class="rank__scope" data-i18n="rk.3">المصنف الثالث عالميًا</span>
+            <h3 data-i18n="rk.web">أمن تطبيقات الويب</h3><span class="rank__en ar-only" dir="ltr">Web Application</span>
+          </li>
+          <li class="rank reveal">
+            <span class="rank__ghost" dir="ltr" aria-hidden="true">04</span>
+            <span class="rank__emblem emb-lock" aria-hidden="true"><svg viewBox="0 0 120 120">
+              <path class="emb-shackle" d="M39 56V40a21 21 0 0 1 42 0v4" />
+              <rect class="emb-metal" x="24" y="54" width="72" height="56" rx="12" />
+              <rect class="emb-well" x="32" y="62" width="56" height="40" rx="8" />
+              <circle class="emb-hole" cx="60" cy="78" r="7" /><path class="emb-hole" d="M56.5 80h7l2 13h-11Z" />
+              <path class="emb-gloss" d="M28 66c0-6 4-9 10-9h44c6 0 10 3 10 9v-1c-20-4-44-4-64 1Z" />
+            </svg></span>
+            <span class="rank__num" dir="ltr"><small>#</small>4</span>
+            <span class="rank__scope" data-i18n="rk.4">المصنف الرابع عالميًا</span>
+            <h3 data-i18n="rk.bac">كسر التحكم بالوصول</h3><span class="rank__en ar-only" dir="ltr">Broken Access Control</span>
+          </li>
+          <li class="rank reveal">
+            <span class="rank__ghost" dir="ltr" aria-hidden="true">12</span>
+            <span class="rank__emblem emb-medal" aria-hidden="true"><svg viewBox="0 0 120 120">
+              <g class="emb-rays"><path d="M60 4v14M60 102v14M4 60h14M102 60h14M20 20l10 10M90 90l10 10M100 20 90 30M30 90l-10 10M38 8l4 13M78 112l4-13M8 82l13-4M112 38l-13 4M82 8l-4 13M38 112l4-13M8 38l13 4M112 82l-13-4" /></g>
+              <path class="emb-ribbon" d="M42 80 30 114l14-6 8 12 10-30ZM78 80l12 34-14-6-8 12-10-30Z" />
+              <circle class="emb-metal" cx="60" cy="60" r="34" />
+              <circle class="emb-well" cx="60" cy="60" r="25" />
+              <path class="emb-star" d="m60 43 5 11.2 12.2 1.3-9.1 8.2 2.6 12L60 69.6l-10.7 6.1 2.6-12-9.1-8.2 12.2-1.3Z" />
+              <path class="emb-gloss" d="M30 52c4-14 16-24 30-24s26 10 30 24c-18-7-42-7-60 0Z" />
+            </svg></span>
+            <span class="rank__num" dir="ltr"><small>#</small>12</span>
+            <span class="rank__scope" data-i18n="rk.12">المصنف الثاني عشر عالميًا</span>
+            <h3 data-i18n="rk.rep">السمعة الإجمالية</h3><span class="rank__en ar-only" dir="ltr">Overall Response Reputation</span>
+          </li>
+        </ul>
+        <p class="note reveal" data-i18n="rk.note">تصنيفات لوحة صدارة HackerOne لبرامج الإفصاح عن الثغرات (Response) للربع الثالث من عام 2026.</p>
+      </div>
+    </section>
+
+    <!-- 06 ───────── تواصل معي ───────── -->
+    <section class="sec contact" id="contact" data-section="contact" aria-labelledby="h-contact">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-index"><span>06</span><b data-i18n="contact.idx">تواصل</b></p>
+          <h2 id="h-contact" data-i18n="nav.contact">تواصل معي</h2>
+          <p class="pitch"><b data-i18n="contact.pitch">هل تصمد دفاعاتك أمام ما لم تتوقّعه؟</b><span data-i18n="contact.pitchSub">التهديد الحقيقي يكمن فيما لم تستعد له.</span></p>
+        </header>
+        <ul class="contacts">
+          <li class="reveal"><a href="mailto:imperror@wearehackerone.com" aria-label="البريد الإلكتروني" data-i18n-aria="email" title="البريد الإلكتروني" data-i18n-title="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></svg></a></li>
+          <li class="reveal"><a href="https://wa.me/9647723486482" target="_blank" rel="noopener" aria-label="واتساب (يفتح في نافذة جديدة)" data-i18n-aria="waAria" title="واتساب" data-i18n-title="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6z" /><path d="M9 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.5.8-.6.4-1.4.5-2.1.3-2.6-.8-4.6-2.8-5.5-5.4-.2-.7-.1-1.5.2-2.1z" /></svg></a></li>
+          <li class="reveal"><a href="https://instagram.com/jqd.u" target="_blank" rel="noopener" aria-label="إنستغرام (يفتح في نافذة جديدة)" data-i18n-aria="igAria" title="إنستغرام" data-i18n-title="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" /></svg></a></li>
+          <li class="reveal"><a href="https://hackerone.com/imperror" target="_blank" rel="noopener" aria-label="HackerOne (يفتح في نافذة جديدة)" data-i18n-aria="h1Aria" title="HackerOne"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2.6h3.3v18.8H5.2zM10.4 9.9l5.7-2.6v14.1h-3.3V12l-2.4 1.1z" /></svg></a></li>
+        </ul>
       </div>
       <footer class="footer">
-        <span>© <span id="year"></span> imperror — A.majeed</span>
-        <span>Forged in the storm.</span>
-        <a href="#home" data-link>Back to top ↑</a>
+        <div class="wrap footer__in">
+          <span>© <span id="year">2026</span> <span dir="ltr">imperror (A.majeed)</span></span>
+          <a href="#about" data-i18n="top">العودة إلى الأعلى ↑</a>
+        </div>
       </footer>
     </section>
   </main>
-
+
 </body>
 </html>
