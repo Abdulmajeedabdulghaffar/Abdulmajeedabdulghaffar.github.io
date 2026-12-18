@@ -8,7 +8,7 @@ HackerOne Response — Q3 2026 (verified rankings):
 - #1 in Iraq (country ranking based on reputation)
 - #3 worldwide — Web Application (asset type)
 - #4 worldwide — Broken Access Control (OWASP category)
-- #12 worldwide — overall response reputation across vulnerability categories
+- #10 worldwide — overall response reputation across vulnerability categories
 
 ## Links
 
